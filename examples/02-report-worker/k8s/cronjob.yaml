@@ -1,0 +1,34 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: daily-report
+  namespace: report-demo
+spec:
+  schedule: '0 2 * * *'
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          securityContext:
+            fsGroup: 1654
+          restartPolicy: Never
+          containers:
+            - name: report-worker
+              image: learn/report-worker:1
+              imagePullPolicy: IfNotPresent
+              env:
+                - {name: REPORT_OUTPUT_DIR, value: /data}
+              volumeMounts:
+                - {name: reports, mountPath: /data}
+              resources:
+                requests: {cpu: 25m, memory: 32Mi}
+                limits: {memory: 128Mi}
+          volumes:
+            - name: reports
+              persistentVolumeClaim:
+                claimName: reports

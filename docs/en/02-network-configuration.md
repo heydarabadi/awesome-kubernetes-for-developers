@@ -2,6 +2,8 @@
 
 **Source:** `Module6/HelloApi`, `Module6/NameApi`, `Module6/Yaml`, `Module7/Yaml*`, `Module7/TLS`, `Module8/HelloApi`, `Module8/Yaml`. **Goal:** trace a request and isolate DNS, label, port and configuration failures.
 
+**Implementation:** [two APIs and a ConfigMap](../../examples/01-greetings/README.en.md).
+
 ## 1. Why two APIs? (Module6)
 
 `NameApi/Program.cs` returns `Dan` at `GET /`. `HelloApi/Program.cs` calls `http://name-api.services-demo.svc.cluster.local` using `HttpClient`, then returns `Hello Dan`. This DNS name is `service.namespace.svc.cluster.local`. Inside the same namespace, `http://name-api` normally suffices. If NameApi is unavailable, `GetStringAsync` throws and HelloApi fails too; the sample has no explicit timeout, retry or fallback policy.

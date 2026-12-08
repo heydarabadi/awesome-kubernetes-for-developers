@@ -2,6 +2,8 @@
 
 **کد مرجع:** `Module6/HelloApi`, `Module6/NameApi`, `Module6/Yaml`, `Module7/Yaml*`, `Module7/TLS`, `Module8/HelloApi`, `Module8/Yaml`. **هدف:** بتوانید درخواست را از کاربر تا سرویس داخلی دنبال کنید و خطای DNS، برچسب، پورت و تنظیمات را جدا کنید.
 
+**پیاده‌سازی مرتبط:** [دو API واقعی و ConfigMap](../../examples/01-greetings/README.fa.md).
+
 ## ۱. چرا دو API داریم؟ Module6
 
 `NameApi/Program.cs` به `GET /` نام «Dan» را برمی‌گرداند. `HelloApi/Program.cs` با `HttpClient` به `http://name-api.services-demo.svc.cluster.local` درخواست می‌زند و «Hello Dan» می‌سازد. این نام از چهار بخش `service.namespace.svc.cluster.local` تشکیل شده است. در همان namespace معمولاً `http://name-api` کافی است؛ نام کامل نشان می‌دهد مقصد دقیق کجاست. اگر NameApi پاسخ ندهد، `GetStringAsync` استثنا می‌دهد و HelloApi هم خطا می‌کند؛ در کد نمونه retry، timeout مشخص یا fallback دیده نمی‌شود.

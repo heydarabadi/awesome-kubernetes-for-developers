@@ -9,3 +9,6 @@ __MACOSX/
 *.key
 *.pem
 kubeconfig
+**/bin/
+**/obj/
+**/reports/

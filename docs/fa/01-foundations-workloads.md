@@ -2,6 +2,8 @@
 
 **کد مرجع:** `Module4/Kubectl/*.ps1` و پوشه‌های `Module5/Section1...`, `Section4...`, `Section5...`, `Section6...`. **هدف:** بتوانید یک برنامه را اعلانی مستقر کنید و فرق «در حال اجرا»، «آمادهٔ دریافت ترافیک» و «سالم» را تشخیص دهید.
 
+**پیاده‌سازی مرتبط:** [دو API با Deployment، Service و probe](../../examples/01-greetings/README.fa.md).
+
 ## ۱. Context، namespace و فرمان دستوری؛ Module4
 
 `Contexts.ps1` یک برگهٔ مرجع است و بالایش صریحاً نوشته اجرا نشود. دستور `kubectl config get-contexts` فهرست مقصدها را می‌دهد و `current-context` مقصد فعال را. هر context از cluster، user و namespace پیش‌فرض ساخته می‌شود. تغییر namespace پیش‌فرض با `set-context --current` روی kubeconfig شما اثر می‌گذارد؛ پس بعد از کار آن را بررسی کنید. اگر در یک فرمان `-n my-namespace` بدهید، همان فرمان namespace مشخص‌شده را هدف می‌گیرد.

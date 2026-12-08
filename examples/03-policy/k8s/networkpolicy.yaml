@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: name-api-only-from-hello-api
+  namespace: greetings-dev
+spec:
+  podSelector:
+    matchLabels: {app: name-api}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: hello-api}
+      ports:
+        - {protocol: TCP, port: 8080}

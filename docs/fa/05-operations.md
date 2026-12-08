@@ -2,6 +2,8 @@
 
 **کد مرجع:** `Module17` تا `Module20`. این بخش چند افزونه و سرویس بیرونی دارد. خواندن زنجیرهٔ وابستگی‌ها از اجرای شتاب‌زدهٔ اسکریپت‌های نصب مهم‌تر است. ابتدا یک خوشهٔ دورریختنی، context درست و منابع کافی داشته باشید.
 
+**پیاده‌سازی مرتبط:** [HPA روی HelloApi](../../examples/03-policy/README.fa.md).
+
 ## ۱. HPA و Metrics Server؛ Module17
 
 `MetricsServerAndHPAs/Nginx.yaml` برای nginx مقدار `requests.cpu: 100m` گذاشته است. `HPA.yaml` با `autoscaling/v2` بین یک تا ده replica و هدف CPU برابر ۵۰٪ request کار می‌کند. یعنی اگر متوسط مصرف ۵۰m برای پادی با request صد میلی‌هسته باشد، تقریباً در هدف است؛ این عدد ۵۰٪ کل ظرفیت Node نیست. HPA به API metric نیاز دارد و معمولاً Metrics Server آن را فراهم می‌کند. اگر `kubectl top pods` یا `kubectl describe hpa -n hpa-demo` metric ندهد، نبودن Metrics Server یا مشکل ارتباط را بررسی کنید. اسکریپت نمونه پس از نصب، `--kubelet-insecure-tls` می‌افزاید؛ این راه‌حل آزمایشگاهی اعتبارسنجی TLS kubelet را ضعیف می‌کند و نباید بی‌بررسی به محیط واقعی منتقل شود.

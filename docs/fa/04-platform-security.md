@@ -2,6 +2,8 @@
 
 **کد مرجع:** `Module13` تا `Module16`. این فصل را با یک پرسش بخوانید: چه کسی/چه چیزی تصمیم می‌گیرد Pod کجا اجرا شود، چه منبعی به API افزوده شود، و چه ترافیک یا عملی مجاز باشد؟
 
+**پیاده‌سازی‌های مرتبط:** [overlayهای Kustomize](../../examples/01-greetings/README.fa.md) و [RBAC/NetworkPolicy](../../examples/03-policy/README.fa.md).
+
 ## ۱. گره مناسب را انتخاب کنید؛ Module13
 
 `NodeSelectionDemo.yaml` با `nodeSelector: {disk: ssd}` فقط گره‌های دارای آن label را قبول می‌کند. اگر هیچ گره‌ای label ندارد، ده Pod مطلوب در Pending می‌مانند؛ `kubectl describe pod` علت زمان‌بندی را نشان می‌دهد. `NodeAffinityDemo.yaml` همان شرط را با `requiredDuringSchedulingIgnoredDuringExecution` بیان می‌کند: هنگام زمان‌بندی الزامی است، ولی اگر label بعداً تغییر کند، Pod جاری صرفاً به‌خاطر آن از گره بیرون رانده نمی‌شود. affinity شکل‌های ترجیحی و قواعد پیچیده‌تر هم دارد.

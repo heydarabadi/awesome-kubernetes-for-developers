@@ -2,6 +2,8 @@
 
 **Source:** `Module4/Kubectl/*.ps1` and `Module5/Section1...`, `Section4...`, `Section5...`, `Section6...`. **Goal:** deploy declaratively and distinguish running, ready and healthy.
 
+**Implementation:** [two APIs with Deployments, Services and probes](../../examples/01-greetings/README.en.md).
+
 ## 1. Context, namespace and imperative commands (Module4)
 
 `Contexts.ps1` says at the top that it is reference only. `kubectl config get-contexts` lists targets; `current-context` identifies the active one. A context selects cluster, user and default namespace. `set-context --current --namespace=...` changes your kubeconfig, while `-n` scopes one command. Check before mutations; an otherwise correct command can affect the wrong cluster.

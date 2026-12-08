@@ -2,6 +2,8 @@
 
 **Source:** `Module17` through `Module20`. These samples involve external add-ons and services. Trace prerequisites before running installation scripts, and use only a disposable cluster with the intended context and adequate resources.
 
+**Implementation:** [HPA on HelloApi](../../examples/03-policy/README.en.md).
+
 ## 1. HPA and Metrics Server (Module17)
 
 `MetricsServerAndHPAs/Nginx.yaml` sets `requests.cpu: 100m`. `HPA.yaml` uses `autoscaling/v2`, one to ten replicas, and a target of 50% CPU utilization. A Pod using about 50m against a 100m request is near the target; this is **not** 50% of a whole Node. HPA needs a metrics API, usually served by Metrics Server. If `kubectl top pods` or `kubectl describe hpa -n hpa-demo` has no metrics, check that add-on and connectivity. The install script adds `--kubelet-insecure-tls` after installation; that weakens kubelet TLS verification and is an expedient local-lab setting, not a production default.

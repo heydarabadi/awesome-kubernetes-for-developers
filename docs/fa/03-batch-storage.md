@@ -2,6 +2,8 @@
 
 **کد مرجع:** `Module9/JobDemoConsoleApp`, `Module9/Yaml`, `Module10/Yaml`, `Module11/StatefulSets`, `Module11/DaemonSets`. **هدف:** برای هر نوع کار، کنترلر درست را انتخاب کنید و حدود پایداری داده را بفهمید.
 
+**پیاده‌سازی مرتبط:** [Worker گزارش با Job، CronJob و PVC](../../examples/02-report-worker/README.fa.md).
+
 ## ۱. Job در برابر Deployment؛ Module9
 
 `JobDemoConsoleApp/Program.cs` شروع را چاپ می‌کند، ده ثانیه صبر می‌کند و پایان را چاپ می‌کند. اگر آرگومان `simulateError` باشد، استثنا می‌دهد. اگر `JOB_COMPLETION_INDEX` وجود داشته باشد، شمارهٔ اجرای Indexed را چاپ می‌کند. Deployment تلاش می‌کند فرایند را دائماً زنده نگه دارد؛ Job برای کاری است که **باید تمام شود**. در `Yaml/Job.yaml`، `restartPolicy: Never` باعث می‌شود اجرای شکست‌خورده به‌صورت Pod ناموفق دیده شود و کنترلر Job طبق backoff دوباره تلاش کند. گزینه‌های کامنت‌شدهٔ `completions`, `parallelism`, `backoffLimit` و `ttlSecondsAfterFinished` را یکی‌یکی فعال کنید و اثرشان را در `kubectl get jobs,pods -n job-demo` ببینید. Indexed mode وقتی معنا دارد که کارها با index تقسیم شوند.

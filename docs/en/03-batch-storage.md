@@ -2,6 +2,8 @@
 
 **Source:** `Module9/JobDemoConsoleApp`, `Module9/Yaml`, `Module10/Yaml`, `Module11/StatefulSets`, `Module11/DaemonSets`. **Goal:** choose a controller for the job and understand the limits of persistence.
 
+**Implementation:** [report worker with Job, CronJob and PVC](../../examples/02-report-worker/README.en.md).
+
 ## 1. Job versus Deployment (Module9)
 
 `JobDemoConsoleApp/Program.cs` prints a start message, waits ten seconds and prints completion. Argument `simulateError` throws. If `JOB_COMPLETION_INDEX` exists, it prints the index. A Deployment tries to keep a process running; a Job wants finite work to **finish**. `Yaml/Job.yaml` uses `restartPolicy: Never`, so a failed run is visible as a failed Pod and the Job controller may retry according to backoff. Uncomment `completions`, `parallelism`, `backoffLimit` or `ttlSecondsAfterFinished` one at a time; watch `kubectl get jobs,pods -n job-demo`. Indexed completion is useful when work is partitioned by index.

@@ -2,6 +2,8 @@
 
 **Source:** `Module13` through `Module16`. Ask three questions while reading: where may a Pod run, which types exist in the API, and who or what may perform an action?
 
+**Implementations:** [Kustomize overlays](../../examples/01-greetings/README.en.md) and [RBAC/NetworkPolicy](../../examples/03-policy/README.en.md).
+
 ## 1. Selecting nodes (Module13)
 
 `NodeSelectionDemo.yaml` requires a node labeled `disk=ssd`. With no such node, its ten desired Pods stay Pending; `kubectl describe pod` shows scheduling failures. `NodeAffinityDemo.yaml` expresses the same rule with `requiredDuringSchedulingIgnoredDuringExecution`: required when scheduled, but removing the label later does not by itself evict an existing Pod. Affinity can also express preferences and more complex rules.

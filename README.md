@@ -11,6 +11,8 @@ An original, bilingual, hands-on textbook built from the Kubernetes and .NET sou
 3. [Hands-on labs / آزمایشگاه‌ها](labs/README.md) — commands, expected observations, cleanup and prerequisites.
 4. [Glossary / واژه‌نامه](docs/glossary.md).
 5. [Source findings / نکته‌های کد مرجع](docs/source-findings.md) — intentional faults, prerequisites and mismatches to investigate.
+6. [Implementation examples / نمونه‌های پیاده‌سازی](examples/README.md) — real .NET code, Dockerfiles, Kubernetes manifests, overlays and policy.
+7. [مسیر سنجش یادگیری](docs/fa/learning-path.md) / [Learning checkpoints](docs/en/learning-path.md) — what to build and explain before moving on.
 
 ## Learning path | مسیر یادگیری
 
@@ -21,6 +23,10 @@ An original, bilingual, hands-on textbook built from the Kubernetes and .NET sou
 | Batch and data | 9–11 | Jobs, CronJobs, PVCs, StatefulSets, DaemonSets |
 | Scheduling and governance | 13–16 | Scheduling, CRDs, Kustomize, Helm, RBAC, policy |
 | Operations | 17–20 | HPA, telemetry, mesh, management and certificates |
+
+## Practice ladder | نردبان تمرین
+
+Read a chapter, predict the output, render the YAML, run its linked example, then introduce one controlled failure and explain it using logs, Events and EndpointSlices. The [examples](examples/README.md) progress from a two-service application to a batch worker and optional policy/autoscaling. All source in `examples/` is original and included in this repository.
 
 Use a disposable local `kind` cluster for the labs. Check your context before each command that changes cluster state: `kubectl config current-context`. In production, review security, storage and availability requirements before adapting these examples.
 

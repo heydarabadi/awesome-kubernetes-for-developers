@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: report-once
+  namespace: report-demo
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      securityContext:
+        fsGroup: 1654
+      restartPolicy: Never
+      containers:
+        - name: report-worker
+          image: learn/report-worker:1
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: REPORT_DATE, value: '2026-01-01'}
+            - {name: REPORT_OUTPUT_DIR, value: /data}
+          volumeMounts:
+            - {name: reports, mountPath: /data}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      volumes:
+        - name: reports
+          persistentVolumeClaim:
+            claimName: reports

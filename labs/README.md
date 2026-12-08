@@ -1,5 +1,7 @@
 # Hands-on labs | آزمایشگاه‌های عملی
 
+For complete .NET applications and advanced Kubernetes objects after these small labs, continue to the [implementation examples](../examples/README.md). برای پروژه‌های کامل‌تر پس از این آزمایش‌های کوچک، [نمونه‌های پیاده‌سازی](../examples/README.md) را بخوانید.
+
 Prerequisites: Docker daemon running, `kind`, `kubectl`, and a terminal. The YAML is intentionally small and self-contained. Run the commands from **this repository root**. On PowerShell, each line can be run separately.
 
 For a local render and YAML parse without changing a cluster, run `kubectl kustomize labs`. This renders all four examples; apply the individual files in the order below when learning them.

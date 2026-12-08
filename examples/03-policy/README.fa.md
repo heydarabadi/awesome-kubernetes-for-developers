@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # نمونهٔ ۳: RBAC، سیاست شبکه و HPA روی برنامهٔ قبلی
 
 **ارجاع کد اصلی:** `Module16/RBAC`, `Module16/NetworkPolicies`, `Module17/MetricsServerAndHPAs`. این مثال به namespace `greetings-dev` از [نمونهٔ ۱](../01-greetings/README.fa.md) متصل می‌شود. خودش برنامهٔ تازه نمی‌سازد؛ سه رفتار مستقل را به همان دو API اضافه می‌کند.
@@ -6,12 +8,16 @@
 
 `k8s/rbac.yaml` یک ServiceAccount به نام `greetings-reader`، یک Role با فعل‌های `get/list/watch` فقط برای Pod و RoleBinding آن را می‌سازد. این مجوز **در namespace `greetings-dev`** است. نه حذف Pod مجاز است، نه خواندن Secret. این ServiceAccount به Podهای HelloApi/NameApi وصل نشده؛ برای آزمایش هویت جداست. از یک حساب آزمایشی دارای حق impersonation:
 
+<div dir="ltr" align="left">
+
 ```powershell
 kubectl apply -f examples/03-policy/k8s/rbac.yaml
 kubectl auth can-i list pods -n greetings-dev --as=system:serviceaccount:greetings-dev:greetings-reader
 kubectl auth can-i delete pods -n greetings-dev --as=system:serviceaccount:greetings-dev:greetings-reader
 kubectl auth can-i list secrets -n greetings-dev --as=system:serviceaccount:greetings-dev:greetings-reader
 ```
+
+</div>
 
 پاسخ مورد انتظار به‌ترتیب `yes`, `no`, `no` است. اگر حتی فرمان impersonation رد شد، حساب فعلی شما حق `impersonate` ندارد؛ این خطا را با نتیجهٔ Role اشتباه نگیرید. این مثال به‌عمد ClusterRoleBinding و دسترسی گسترده نمی‌دهد.
 
@@ -25,6 +31,8 @@ kubectl auth can-i list secrets -n greetings-dev --as=system:serviceaccount:gree
 
 ## ترتیب اجرا و پاک‌سازی
 
+<div dir="ltr" align="left">
+
 ```powershell
 kubectl config current-context
 kubectl -n greetings-dev get deployment hello-api
@@ -33,6 +41,8 @@ kubectl apply -k examples/03-policy/k8s
 kubectl -n greetings-dev get role,rolebinding,serviceaccount,networkpolicy,hpa
 ```
 
+</div>
+
 برای حذف فقط افزونه‌های این مثال: `kubectl delete -k examples/03-policy/k8s`. این فرمان namespace و برنامهٔ نمونهٔ ۱ را حذف نمی‌کند. اگر CNI یا Metrics Server ندارید، بخش RBAC را مستقل انجام دهید و policy/HPA را تا آماده‌شدن افزونه‌ها صرفاً رندر و مطالعه کنید.
 
 ## پرسش‌های سنجش
@@ -40,3 +50,5 @@ kubectl -n greetings-dev get role,rolebinding,serviceaccount,networkpolicy,hpa
 1. چرا RoleBinding بر ترافیک HTTP اثری ندارد؟ چون RBAC دسترسی به **API کوبرنتیز** است؛ NetworkPolicy ترافیک شبکهٔ Podها را کنترل می‌کند.
 2. چرا داشتن policy در API الزاماً به معنی قطع اتصال نیست؟ چون اجرای آن به CNI وابسته است.
 3. ۵۰٪ CPU در HPA برابر چه مقدار است؟ برای request برابر ۵۰m، هدف حدود ۲۵m در هر Pod است، نه نصف CPU Node.
+
+</div>

@@ -2,7 +2,13 @@
 
 This table makes the original source's teaching traps explicit. Paths are relative to the **parent course directory**, whose supplied code is not included in this repository. These are findings from reading the files, not a claim that every demo was run on a live cluster.
 
+<div dir="rtl" align="right">
+
 این جدول خطاها و وابستگی‌های قابل مشاهده در کد اصلی را روشن می‌کند. مسیرها نسبت به **پوشهٔ مادر** هستند. نتیجه‌ها از خواندن کد به دست آمده‌اند و به معنی اجرای زندهٔ همهٔ دموها نیستند.
+
+</div>
+
+<div dir="rtl" align="right">
 
 | Source | Observation / مشاهده | Check or correction / بررسی یا اصلاح |
 |---|---|---|
@@ -21,6 +27,12 @@ This table makes the original source's teaching traps explicit. Paths are relati
 | `Module17/OpenTelemetry/Collector.yaml`, `Module18/Yaml/HelloApi.yaml` | Require installed custom-resource definitions and compatible components / به CRD و مؤلفه‌های سازگار نیاز دارند | Install/check operator or mesh before applying / پیش‌نیازها را بررسی کنید |
 | `Module20/KubernetesDashboard/auth.yaml` | Binds demo account to `cluster-admin` / مجوز کامل خوشه می‌دهد | Use only on disposable cluster; use least privilege elsewhere / بیرون از محیط آزمایشی محدود کنید |
 
+</div>
+
 For live diagnosis: check context, `kubectl describe`, Events, Pod logs and Service EndpointSlices. A successful `kubectl apply` only means the API accepted objects; it does not prove that the application works.
 
+<div dir="rtl" align="right">
+
 برای تشخیص زنده: context، `describe`، Event، log و EndpointSlice را ببینید. موفقیت `kubectl apply` فقط پذیرش شیء توسط API را نشان می‌دهد، نه درست‌کارکردن برنامه را.
+
+</div>

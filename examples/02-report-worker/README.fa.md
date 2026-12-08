@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # نمونهٔ ۲: Job، CronJob، PVC و اجرای تکرارپذیر
 
 **ارجاع کد اصلی:** `Module9/JobDemoConsoleApp`, `Module9/Yaml`, `Module10/Yaml`, `Module11/StatefulSets`. برنامهٔ جدید `ReportWorker/Program.cs` یک گزارش متنی برای تاریخ مشخص می‌نویسد. این برنامه فرایند کوتاه‌عمر است، بنابراین Job مناسب آن است؛ Deployment تلاش می‌کرد پس از پایان، آن را دوباره راه‌اندازی کند.
@@ -10,6 +12,8 @@
 
 از ریشهٔ مخزن:
 
+<div dir="ltr" align="left">
+
 ```powershell
 $env:REPORT_DATE='2026-01-01'
 $env:REPORT_OUTPUT_DIR='examples/02-report-worker/reports'
@@ -17,6 +21,8 @@ dotnet run --project examples/02-report-worker/ReportWorker/ReportWorker.csproj
 dotnet run --project examples/02-report-worker/ReportWorker/ReportWorker.csproj
 Get-Content examples/02-report-worker/reports/report-2026-01-01.txt
 ```
+
+</div>
 
 بار اول `Created` و بار دوم `Already exists` انتظار می‌رود. پوشهٔ `reports/` در Git نادیده گرفته می‌شود. برای دیدن خطای ورودی، تاریخ نامعتبر بدهید و کد خروجی ۲ را مشاهده کنید.
 
@@ -29,6 +35,8 @@ Get-Content examples/02-report-worker/reports/report-2026-01-01.txt
 ### اجرای خوشه‌ای
 
 Docker روشن و `kind-awesome-k8s` ساخته شده باشد؛ context را تأیید کنید:
+
+<div dir="ltr" align="left">
 
 ```powershell
 kubectl config current-context
@@ -45,8 +53,12 @@ kubectl -n report-demo wait --for=condition=complete job/read-report --timeout=1
 kubectl -n report-demo logs job/read-report
 ```
 
+</div>
+
 خروجی reader باید `Report for 2026-01-01` داشته باشد. اگر PVC در Pending است، `kubectl -n report-demo describe pvc reports` را بخوانید؛ اگر Pod `Permission denied` داد، `fsGroup` و قابلیت driver را بررسی کنید. اگر image پیدا نشد، `kind load docker-image` و نام cluster را بررسی کنید.
 
 **CronJob اختیاری:** `kubectl apply -f examples/02-report-worker/k8s/cronjob.yaml`، سپس `kubectl -n report-demo get cronjob,jobs`. برای آزمایش بدون انتظار تا ۰۲:۰۰، از روی CronJob یک Job دستی با نام تازه بسازید: `kubectl -n report-demo create job report-now --from=cronjob/daily-report`. این Job گزارش تاریخ UTC امروز را می‌سازد.
 
 **پاک‌سازی:** فقط روی خوشهٔ دورریختنی `kubectl delete namespace report-demo` را اجرا کنید. این کار PVC و احتمالاً دادهٔ volume را نیز حذف می‌کند.
+
+</div>

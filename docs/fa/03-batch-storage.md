@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # فصل ۳: کار محدود، فضای پایدار و پادهای خاص
 
 **کد مرجع:** `Module9/JobDemoConsoleApp`, `Module9/Yaml`, `Module10/Yaml`, `Module11/StatefulSets`, `Module11/DaemonSets`. **هدف:** برای هر نوع کار، کنترلر درست را انتخاب کنید و حدود پایداری داده را بفهمید.
@@ -35,3 +37,5 @@
 **سؤال:** اگر Pod یک Job دو بار اجرا شود، آیا تضمین می‌شود فقط یک بار اثر بیرونی داشته باشد؟ **خیر.** برای اثرهایی مثل پرداخت یا پیام، شناسهٔ عملیات و منطق idempotent لازم است.
 
 **منابع:** [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/)، [CronJobs](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)، [persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)، [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/).
+
+</div>

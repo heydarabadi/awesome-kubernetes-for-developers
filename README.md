@@ -2,17 +2,27 @@
 
 An original, bilingual, hands-on textbook built from the Kubernetes and .NET source examples in the local course directory. The supplied source is studied as reference; runnable manifests here are newly written. Course videos, archives, and supplied code are **not** part of this repository.
 
+<div dir="rtl" align="right">
+
 کتاب آموزشی تألیفی و دوزبانهٔ کوبرنتیز بر پایهٔ کدهای .NET، YAML و اسکریپت‌های موجود در پوشهٔ محلی دوره. کدهای اصلی مرجع مطالعه‌اند و مثال‌های این مخزن مستقل نوشته شده‌اند. فیلم‌ها و آرشیوهای دوره منتشر نمی‌شوند.
+
+## شروع فارسی
+
+- [کتاب فارسی](docs/fa/README.md): درس‌های کدمحور و تمرین هر فصل
+- [نمونه‌های پیاده‌سازی](examples/README.md): برنامه‌ها و manifestهای قابل اجرا
+- [مسیر سنجش یادگیری](docs/fa/learning-path.md): معیار عبور از هر مرحله
+
+</div>
 
 ## Start here | شروع
 
-1. [کتاب فارسی](docs/fa/README.md) — ۱۶ ماژول کدمحور، خواندن نمونه‌ها، تمرین و عیب‌یابی.
+1. [Persian textbook](docs/fa/README.md) — source-driven modules, examples and troubleshooting.
 2. [English textbook](docs/en/README.md) — the same source-driven modules, examples and exercises.
 3. [Hands-on labs / آزمایشگاه‌ها](labs/README.md) — commands, expected observations, cleanup and prerequisites.
 4. [Glossary / واژه‌نامه](docs/glossary.md).
 5. [Source findings / نکته‌های کد مرجع](docs/source-findings.md) — intentional faults, prerequisites and mismatches to investigate.
 6. [Implementation examples / نمونه‌های پیاده‌سازی](examples/README.md) — real .NET code, Dockerfiles, Kubernetes manifests, overlays and policy.
-7. [مسیر سنجش یادگیری](docs/fa/learning-path.md) / [Learning checkpoints](docs/en/learning-path.md) — what to build and explain before moving on.
+7. [Learning checkpoints](docs/en/learning-path.md) / [Persian version](docs/fa/learning-path.md) — what to build and explain before moving on.
 
 ## Learning path | مسیر یادگیری
 

@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # فصل ۵: مقیاس، مشاهده‌پذیری و ادارهٔ خوشه
 
 **کد مرجع:** `Module17` تا `Module20`. این بخش چند افزونه و سرویس بیرونی دارد. خواندن زنجیرهٔ وابستگی‌ها از اجرای شتاب‌زدهٔ اسکریپت‌های نصب مهم‌تر است. ابتدا یک خوشهٔ دورریختنی، context درست و منابع کافی داشته باشید.
@@ -35,3 +37,5 @@
 یک HelloApi/NameApi کوچک خودتان بسازید: ConfigMap درست، Deployment با request و readiness، Service داخلی و دسترسی موقت port-forward. سپس (۱) نام DNS را خراب کنید و log را ببینید؛ (۲) selector Service را غلط کنید و EndpointSlice را ببینید؛ (۳) CPU request را بردارید و رفتار HPA را توضیح دهید. هر تغییر را با YAML و خروجی `describe` مستند کنید. این سه خرابی تفاوت «برنامه»، «شبکهٔ سرویس» و «کنترلر مقیاس» را روشن می‌کنند.
 
 **منابع:** [HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)، [observability](https://kubernetes.io/docs/concepts/cluster-administration/observability/)، [cert-manager documentation](https://cert-manager.io/docs/)، [security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/).
+
+</div>

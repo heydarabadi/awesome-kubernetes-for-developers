@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # فصل ۲: مسیر یک درخواست میان دو API
 
 **کد مرجع:** `Module6/HelloApi`, `Module6/NameApi`, `Module6/Yaml`, `Module7/Yaml*`, `Module7/TLS`, `Module8/HelloApi`, `Module8/Yaml`. **هدف:** بتوانید درخواست را از کاربر تا سرویس داخلی دنبال کنید و خطای DNS، برچسب، پورت و تنظیمات را جدا کنید.
@@ -36,3 +38,5 @@ ConfigMap نسخهٔ env آدرس `http://name-api.services-demo.svc.cluster.loc
 4. چرا ساخت Secret با نام دیگر از نام Ingress کافی نیست؟ **پاسخ:** Ingress دقیقاً Secret مشخص‌شده در `secretName` را جست‌وجو می‌کند.
 
 **منابع:** [Services](https://kubernetes.io/docs/concepts/services-networking/service/)، [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)، [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)، [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/).
+
+</div>

@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # Glossary | واژه‌نامه
 
 | Term | فارسی | Meaning / معنا |
@@ -14,3 +16,5 @@
 | Operator | اپراتور | Controller implementing domain-specific reconciliation / کنترلر با منطق تخصصی |
 | RBAC | کنترل دسترسی مبتنی بر نقش | Grants API verbs on resources to subjects / مجوز عملیات API به کاربران یا حساب‌ها |
 | CNI | رابط شبکهٔ کانتینر | Plugin providing Pod networking; policy support depends on it / افزونهٔ شبکهٔ پاد |
+
+</div>

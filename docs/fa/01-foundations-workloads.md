@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # فصل ۱: از فرمان kubectl تا Pod سالم
 
 **کد مرجع:** `Module4/Kubectl/*.ps1` و پوشه‌های `Module5/Section1...`, `Section4...`, `Section5...`, `Section6...`. **هدف:** بتوانید یک برنامه را اعلانی مستقر کنید و فرق «در حال اجرا»، «آمادهٔ دریافت ترافیک» و «سالم» را تشخیص دهید.
@@ -39,3 +41,5 @@ Deployment برای هر نسخهٔ template یک ReplicaSet می‌سازد. ب
 3. کدام probe برای «وابستگی بیرونی موقتاً قطع شده» مناسب‌تر است؟ **پاسخ:** معمولاً readiness، چون restart کردن فرایند سالم مشکل بیرونی را حل نمی‌کند.
 
 **منابع تکمیلی:** [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)، [probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)، [resource management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+
+</div>

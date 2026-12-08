@@ -2,7 +2,11 @@
 
 These are **new, publishable implementations** inspired by the concepts in the supplied source. The original course code is only a reference. Run from this repository root unless a step says otherwise. Do not apply to a shared cluster; inspect `kubectl config current-context` first.
 
+<div dir="rtl" align="right">
+
 این پروژه‌ها کدهای **جدید و مستقل** هستند که مفاهیم کد مرجع را به تمرین قابل اجرا تبدیل می‌کنند. فرمان‌ها از ریشهٔ همین مخزن اجرا می‌شوند. قبل از هر تغییر، context خوشه را بررسی کنید.
+
+</div>
 
 | Example | Related source | What is implemented | Prerequisites |
 |---|---|---|---|
@@ -18,4 +22,8 @@ These are **new, publishable implementations** inspired by the concepts in the s
 
 To inspect manifests without a cluster: `kubectl kustomize examples/01-greetings/k8s/overlays/dev`, `kubectl kustomize examples/02-report-worker/k8s`, and `kubectl kustomize examples/03-policy/k8s`. Rendering proves syntax and transformations, not runtime health.
 
+<div dir="rtl" align="right">
+
 برای بررسی بدون خوشه، فرمان‌های `kubectl kustomize` بالا را اجرا کنید. رندر موفق به معنی اجرای موفق برنامه یا وجود افزونه‌ها نیست.
+
+</div>

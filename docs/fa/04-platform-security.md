@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # فصل ۴: زمان‌بندی، گسترش API، بسته‌بندی و امنیت
 
 **کد مرجع:** `Module13` تا `Module16`. این فصل را با یک پرسش بخوانید: چه کسی/چه چیزی تصمیم می‌گیرد Pod کجا اجرا شود، چه منبعی به API افزوده شود، و چه ترافیک یا عملی مجاز باشد؟
@@ -18,10 +20,14 @@
 
 در `base/kustomization.yaml`، منابع Namespace، HelloApi و NameApi گرد آمده‌اند. پوشه‌های `dev` و `prod` از base استفاده می‌کنند و namespace، replicaها، hostname Ingress و ConfigMap تولیدشده را تغییر می‌دهند. Dev یک replica و Prod سه replica برای هر API می‌خواهد. `configMapGenerator` مقدار `NameApiUri` را می‌سازد؛ Kustomize معمولاً نام تولیدی را با hash محتوا می‌سازد و ارجاع‌های شناخته‌شده را بازنویسی می‌کند. به‌جای حدس، خروجی واقعی را ببینید:
 
+<div dir="ltr" align="left">
+
 ```powershell
 kubectl kustomize Module15/KustomizeDemo/dev
 kubectl kustomize Module15/KustomizeDemo/prod
 ```
+
+</div>
 
 این فرمان‌ها را از **پوشهٔ مادر** اجرا کنید و خروجی namespaceها، replicaها، host و نام ConfigMap را مقایسه کنید. در همین منبع، Namespace پایه به `kustomize-demo-dev` و `kustomize-demo-prod` تبدیل می‌شود؛ ConfigMap نیز به‌ترتیب نام hashدار جدا می‌گیرد و ارجاع Deployment بازنویسی می‌شود. پیش از apply هر overlay، خروجی نهایی را بازبینی کنید.
 
@@ -29,10 +35,14 @@ kubectl kustomize Module15/KustomizeDemo/prod
 
 `Greetings/Chart.yaml` metadata بسته را تعریف می‌کند. `values.yaml` مقدار پیش‌فرض namespace و replicaها را می‌دهد و `Values/values-dev.yaml`/`values-prod.yaml` فقط تفاوت‌ها را override می‌کنند. templateهای `HelloApi.yaml` و `NameApi.yaml` با `{{ .Values... }}` منابع را می‌سازند. `dev.ps1` و `prod.ps1` از `helm upgrade --install` استفاده می‌کنند: اگر release نباشد نصب و اگر باشد به‌روزرسانی می‌شود. قبل از نصب، از پوشهٔ مادر این خروجی را بخوانید:
 
+<div dir="ltr" align="left">
+
 ```powershell
 helm lint Module15/HelmDemo/Greetings
 helm template greetings-dev Module15/HelmDemo/Greetings -f Module15/HelmDemo/Values/values-dev.yaml
 ```
+
+</div>
 
 در template HelloApi، `helloApi.imageTag` در values و اسکریپت set می‌شود، اما image به‌صورت ثابت `k8scourse/module8-hello-api:1` نوشته شده؛ تغییر آن value بر image این API اثر ندارد. برای NameApi برعکس، `nameApi.imageTag` واقعاً استفاده می‌شود. این تفاوت را از خروجی `helm template` ثابت کنید. `helm lint` روی chart موجود بدون خطا گذشت؛ WordPress مثال جدا با chart خارجی است و قبل از اجرا باید chart و storage/Ingress موردنیاز را بشناسید.
 
@@ -52,3 +62,5 @@ helm template greetings-dev Module15/HelmDemo/Greetings -f Module15/HelmDemo/Val
 4. چرا RoleBinding برای ServiceAccount نمونه هنوز کافی نیست؟ **پاسخ:** Pod باید همان ServiceAccount را انتخاب کند.
 
 **منابع:** [Scheduling](https://kubernetes.io/docs/concepts/scheduling-eviction/)، [custom resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)، [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)، [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)، [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/).
+
+</div>

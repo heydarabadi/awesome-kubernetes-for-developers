@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probed-web
+  namespace: learn-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: probed-web
+  template:
+    metadata:
+      labels:
+        app: probed-web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27.5
+          ports:
+            - containerPort: 80
+          startupProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 2
+            failureThreshold: 15
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {memory: 128Mi}

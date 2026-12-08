@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: message
+  namespace: learn-k8s
+data:
+  GREETING: Hello from ConfigMap
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: print-message
+  namespace: learn-k8s
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: print
+          image: busybox:1.36
+          command: [sh, -c, 'echo "$GREETING"']
+          env:
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: message
+                  key: GREETING

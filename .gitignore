@@ -1,0 +1,11 @@
+*.mp4
+*.mov
+*.mkv
+*.zip
+__MACOSX/
+._*
+.DS_Store
+.env
+*.key
+*.pem
+kubeconfig

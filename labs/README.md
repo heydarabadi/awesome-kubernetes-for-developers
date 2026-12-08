@@ -2,6 +2,8 @@
 
 Prerequisites: Docker daemon running, `kind`, `kubectl`, and a terminal. The YAML is intentionally small and self-contained. Run the commands from **this repository root**. On PowerShell, each line can be run separately.
 
+For a local render and YAML parse without changing a cluster, run `kubectl kustomize labs`. This renders all four examples; apply the individual files in the order below when learning them.
+
 پیش‌نیاز: Docker روشن، `kind` و `kubectl` نصب، و یک ترمینال. فرمان‌ها را از ریشهٔ همین مخزن اجرا کنید. خوشهٔ `kind` آزمایشی است؛ قبل از اجرای دستورات، context را بررسی کنید.
 
 ```powershell

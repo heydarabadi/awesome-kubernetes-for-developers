@@ -1,32 +1,32 @@
 # Awesome Kubernetes for Developers | کوبرنتیز برای توسعه‌دهندگان
 
-An original, bilingual, hands-on companion to a 58-part Kubernetes developer course. The documents explain the concepts in the course order; the runnable manifests here are newly written. Course videos, archives, and supplied code are **not** part of this repository.
+An original, bilingual, hands-on textbook built from the Kubernetes and .NET source examples in the local course directory. The supplied source is studied as reference; runnable manifests here are newly written. Course videos, archives, and supplied code are **not** part of this repository.
 
-راهنمای تألیفی و دوزبانهٔ کوبرنتیز، مطابق ترتیب ۵۸ بخش دوره. متن‌ها و مثال‌های این پوشه مستقل نوشته شده‌اند. فیلم‌ها، فایل‌های فشرده و کد همراه دوره در این مخزن قرار نمی‌گیرند.
+کتاب آموزشی تألیفی و دوزبانهٔ کوبرنتیز بر پایهٔ کدهای .NET، YAML و اسکریپت‌های موجود در پوشهٔ محلی دوره. کدهای اصلی مرجع مطالعه‌اند و مثال‌های این مخزن مستقل نوشته شده‌اند. فیلم‌ها و آرشیوهای دوره منتشر نمی‌شوند.
 
 ## Start here | شروع
 
-1. [راهنمای کامل فارسی](docs/fa/guide.md) — توضیح هر ۵۸ بخش، مثال‌های شفاف، پرسش‌های مرور و مسیر تمرین.
-2. [Complete English guide](docs/en/guide.md) — matching course map, conceptual explanations, exercises and checks.
+1. [کتاب فارسی](docs/fa/README.md) — ۱۶ ماژول کدمحور، خواندن نمونه‌ها، تمرین و عیب‌یابی.
+2. [English textbook](docs/en/README.md) — the same source-driven modules, examples and exercises.
 3. [Hands-on labs / آزمایشگاه‌ها](labs/README.md) — commands, expected observations, cleanup and prerequisites.
 4. [Glossary / واژه‌نامه](docs/glossary.md).
+5. [Source findings / نکته‌های کد مرجع](docs/source-findings.md) — intentional faults, prerequisites and mismatches to investigate.
 
 ## Learning path | مسیر یادگیری
 
-| Stage | Videos | Goal |
+| Stage | Source modules | Goal |
 |---|---:|---|
-| Fundamentals | 1–13 | Understand a cluster, tools and kubeconfig |
-| Workloads | 14–19 | Deploy, update and health-check Pods |
-| Networking and config | 20–28 | Expose and configure applications |
-| Data and scheduling | 29–35 | Run tasks and stateful workloads |
-| Extensibility and security | 36–43 | Customize, package and protect workloads |
-| Operations | 44–58 | Scale, observe and manage clusters |
+| Fundamentals and workloads | 4–5 | kubectl, Deployment, probes, resources, sidecars |
+| Application networking | 6–8 | Two APIs, Services, Ingress, TLS, configuration |
+| Batch and data | 9–11 | Jobs, CronJobs, PVCs, StatefulSets, DaemonSets |
+| Scheduling and governance | 13–16 | Scheduling, CRDs, Kustomize, Helm, RBAC, policy |
+| Operations | 17–20 | HPA, telemetry, mesh, management and certificates |
 
 Use a disposable local `kind` cluster for the labs. Check your context before each command that changes cluster state: `kubectl config current-context`. In production, review security, storage and availability requirements before adapting these examples.
 
 ## Source and currency | منابع و به‌روز بودن
 
-These are study notes, not a transcript. They were checked against the [Kubernetes concepts](https://kubernetes.io/docs/concepts/), [kubectl reference](https://kubernetes.io/docs/reference/kubectl/) and [Kubernetes security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/) in December 2026. Features and commands can vary by cluster version and installed add-ons. The original course materials remain with their respective rights holders.
+This is an original explanation of the **source files**, not a transcript. The source directory has modules 4–11 and 13–20; there is no Module12 directory in the provided materials. Where source examples deliberately contain broken configuration or rely on specific third-party versions, the lessons call that out. Features and commands can vary by cluster version and installed add-ons. Check the [Kubernetes concepts](https://kubernetes.io/docs/concepts/), [kubectl reference](https://kubernetes.io/docs/reference/kubectl/) and [security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/) for your cluster version.
 
 ## Repository scope
 

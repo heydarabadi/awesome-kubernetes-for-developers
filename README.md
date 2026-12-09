@@ -1,49 +1,50 @@
-# Awesome Kubernetes for Developers | کوبرنتیز برای توسعه‌دهندگان
-
-An original, bilingual, hands-on textbook built from the Kubernetes and .NET source examples in the local course directory. The supplied source is studied as reference; runnable manifests here are newly written. Course videos, archives, and supplied code are **not** part of this repository.
+# Awesome Kubernetes for Developers
 
 <div dir="rtl" align="right">
 
-کتاب آموزشی تألیفی و دوزبانهٔ کوبرنتیز بر پایهٔ کدهای .NET، YAML و اسکریپت‌های موجود در پوشهٔ محلی دوره. کدهای اصلی مرجع مطالعه‌اند و مثال‌های این مخزن مستقل نوشته شده‌اند. فیلم‌ها و آرشیوهای دوره منتشر نمی‌شوند.
+راهنمای عملی کوبرنتیز برای توسعه‌دهندگان، با فصل‌های کدمحور و نمونه‌های مستقل .NET و YAML.
 
 ## شروع فارسی
 
-- [کتاب فارسی](docs/fa/README.md): درس‌های کدمحور و تمرین هر فصل
-- [نمونه‌های پیاده‌سازی](examples/README.md): برنامه‌ها و manifestهای قابل اجرا
-- [مسیر سنجش یادگیری](docs/fa/learning-path.md): معیار عبور از هر مرحله
+۱. فصل‌ها را به‌ترتیب بخوانید و با پرسش‌های پایان فصل دانسته‌هایتان را بسنجید. [کتاب فارسی](docs/fa/README.md) · [مسیر سنجش یادگیری](docs/fa/learning-path.md)
+
+۲. استقرار، Service، probe، Job و PVC را با manifestهای کوچک تمرین کنید. [آزمایشگاه‌ها](labs/README.md)
+
+۳. نمونه‌های کامل را به‌ترتیب اجرا کنید. ابتدا مسیر درخواست بین دو API، سپس پردازش گزارش و در پایان دسترسی و مقیاس‌پذیری.
+
+- [دو API با .NET و Kustomize](examples/01-greetings/README.fa.md)
+- [Worker گزارش با Job، CronJob و PVC](examples/02-report-worker/README.fa.md)
+- [RBAC، NetworkPolicy و HPA روی نمونهٔ دو API](examples/03-policy/README.fa.md)
+
+برای مرور اصطلاحات و عیب‌یابی نمونه‌های مرجع از [واژه‌نامه](docs/glossary.md) و [یافته‌های کد مرجع](docs/source-findings.md) استفاده کنید.
 
 </div>
 
-## Start here | شروع
+## Start in English
 
-1. [Persian textbook](docs/fa/README.md) — source-driven modules, examples and troubleshooting.
-2. [English textbook](docs/en/README.md) — the same source-driven modules, examples and exercises.
-3. [Hands-on labs / آزمایشگاه‌ها](labs/README.md) — commands, expected observations, cleanup and prerequisites.
-4. [Glossary / واژه‌نامه](docs/glossary.md).
-5. [Source findings / نکته‌های کد مرجع](docs/source-findings.md) — intentional faults, prerequisites and mismatches to investigate.
-6. [Implementation examples / نمونه‌های پیاده‌سازی](examples/README.md) — real .NET code, Dockerfiles, Kubernetes manifests, overlays and policy.
-7. [Learning checkpoints](docs/en/learning-path.md) / [Persian version](docs/fa/learning-path.md) — what to build and explain before moving on.
+1. Follow the source-driven chapters and check what you can explain at each stage. [English textbook](docs/en/README.md) · [Learning checkpoints](docs/en/learning-path.md)
+2. Practice the Kubernetes objects one at a time. [Hands-on labs](labs/README.md)
+3. Build and troubleshoot a complete example. [Two .NET APIs](examples/01-greetings/README.en.md) · [Report worker](examples/02-report-worker/README.en.md) · [Policy and autoscaling](examples/03-policy/README.en.md)
 
-## Learning path | مسیر یادگیری
+## Repository map
 
-| Stage | Source modules | Goal |
-|---|---:|---|
-| Fundamentals and workloads | 4–5 | kubectl, Deployment, probes, resources, sidecars |
-| Application networking | 6–8 | Two APIs, Services, Ingress, TLS, configuration |
-| Batch and data | 9–11 | Jobs, CronJobs, PVCs, StatefulSets, DaemonSets |
-| Scheduling and governance | 13–16 | Scheduling, CRDs, Kustomize, Helm, RBAC, policy |
-| Operations | 17–20 | HPA, telemetry, mesh, management and certificates |
+| Directory | Contents |
+|---|---|
+| [docs/fa](docs/fa/README.md) | Persian chapters and checkpoints |
+| [docs/en](docs/en/README.md) | English chapters and checkpoints |
+| [labs](labs/README.md) | Four small Kubernetes labs with expected results and cleanup steps |
+| [examples](examples/README.md) | Three implementations with source code, container build files where needed, manifests and guides in both languages |
 
-## Practice ladder | نردبان تمرین
+## First local check
 
-Read a chapter, predict the output, render the YAML, run its linked example, then introduce one controlled failure and explain it using logs, Events and EndpointSlices. The [examples](examples/README.md) progress from a two-service application to a batch worker and optional policy/autoscaling. All source in `examples/` is original and included in this repository.
+With `kubectl` installed, render the small labs from the repository root. This command works without a running cluster.
 
-Use a disposable local `kind` cluster for the labs. Check your context before each command that changes cluster state: `kubectl config current-context`. In production, review security, storage and availability requirements before adapting these examples.
+```powershell
+kubectl kustomize labs
+```
 
-## Source and currency | منابع و به‌روز بودن
+For live exercises, use a local `kind` cluster and check the active context with `kubectl config current-context` before applying manifests. The [lab guide](labs/README.md) covers the prerequisites and execution order.
 
-This is an original explanation of the **source files**, not a transcript. The source directory has modules 4–11 and 13–20; there is no Module12 directory in the provided materials. Where source examples deliberately contain broken configuration or rely on specific third-party versions, the lessons call that out. Features and commands can vary by cluster version and installed add-ons. Check the [Kubernetes concepts](https://kubernetes.io/docs/concepts/), [kubectl reference](https://kubernetes.io/docs/reference/kubectl/) and [security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/) for your cluster version.
+## Source references
 
-## Repository scope
-
-Only this directory should be pushed. The parent directory contains the original course media and archives. `.gitignore` also excludes media and archives as a second safeguard.
+The chapters refer to source modules 4–11 and 13–20 from the original course. Those paths are relative to the local course directory. This repository contains the original study notes, labs and implementations. For version-specific details, see the [Kubernetes concepts](https://kubernetes.io/docs/concepts/) and [kubectl reference](https://kubernetes.io/docs/reference/kubectl/).
